@@ -1,0 +1,696 @@
+# Copyright (C) 2026
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Alynt ClassMarker Bridge 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/alynt-classmarker-bridge\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-26T18:49:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: alynt-classmarker-bridge\n"
+
+#. Plugin Name of the plugin
+#: alynt-classmarker-bridge.php
+msgid "Alynt ClassMarker Bridge"
+msgstr ""
+
+#. Description of the plugin
+#: alynt-classmarker-bridge.php
+msgid "Receives ClassMarker results and coordinates certificate workflows."
+msgstr ""
+
+#: includes/class-acg-client.php:23
+#: includes/class-acg-client.php:66
+msgid "Alynt Certificate Generator is unavailable."
+msgstr ""
+
+#: includes/class-acg-client.php:92
+msgid "Alynt Certificate Generator returned an invalid response."
+msgstr ""
+
+#: includes/class-acg-client.php:96
+msgid "Alynt Certificate Generator could not complete the request."
+msgstr ""
+
+#: includes/class-activator.php:11
+msgid "Alynt ClassMarker Bridge requires Alynt Certificate Generator 0.3.0 or later and Action Scheduler before activation."
+msgstr ""
+
+#: includes/class-admin-events.php:16
+#: includes/class-admin-events.php:38
+msgid "ClassMarker Bridge Events"
+msgstr ""
+
+#. translators: %s: JSON-encoded redacted event-status counts.
+#: includes/class-admin-events.php:42
+#, php-format
+msgid "Event states: %s"
+msgstr ""
+
+#: includes/class-admin-events.php:45
+#: includes/class-admin-events.php:58
+msgid "Overall status"
+msgstr ""
+
+#: includes/class-admin-events.php:47
+msgid "All statuses"
+msgstr ""
+
+#: includes/class-admin-events.php:52
+msgid "Search event identifier"
+msgstr ""
+
+#: includes/class-admin-events.php:53
+msgid "Event identifier"
+msgstr ""
+
+#: includes/class-admin-events.php:54
+msgid "Filter"
+msgstr ""
+
+#: includes/class-admin-events.php:57
+msgid "Redacted ClassMarker bridge events"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+msgid "Event"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+msgid "Stages"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+#: includes/class-admin-events.php:237
+msgid "Received"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+msgid "Last error"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+msgid "Last manual retry"
+msgstr ""
+
+#: includes/class-admin-events.php:58
+msgid "Recovery"
+msgstr ""
+
+#: includes/class-admin-events.php:65
+msgid "No bridge events match this view."
+msgstr ""
+
+#: includes/class-admin-events.php:95
+msgid "The bridge stage retry was queued."
+msgstr ""
+
+#: includes/class-admin-events.php:99
+msgid "The bridge stage retry could not be queued. Confirm that Action Scheduler is available, then try again."
+msgstr ""
+
+#: includes/class-admin-events.php:103
+msgid "That bridge stage is no longer eligible for a manual retry. Refresh the event status before trying again."
+msgstr ""
+
+#: includes/class-admin-events.php:127
+msgid "Bridge event pages"
+msgstr ""
+
+#: includes/class-admin-events.php:135
+msgid "Previous"
+msgstr ""
+
+#: includes/class-admin-events.php:136
+msgid "Next"
+msgstr ""
+
+#: includes/class-admin-events.php:146
+msgid "You are not allowed to export bridge health."
+msgstr ""
+
+#: includes/class-admin-events.php:151
+msgid "Aggregate diagnostics are disabled."
+msgstr ""
+
+#: includes/class-admin-events.php:161
+msgid "You are not allowed to retry bridge stages."
+msgstr ""
+
+#. translators: 1: WordPress user ID, 2: UTC retry timestamp.
+#: includes/class-admin-events.php:192
+#, php-format
+msgid "User #%1$d at %2$s"
+msgstr ""
+
+#: includes/class-admin-events.php:195
+#: includes/class-admin-events.php:272
+#: includes/class-admin-events.php:273
+msgid "None"
+msgstr ""
+
+#. translators: 1: translated retryable bridge stage label, 2: redacted event identifier.
+#: includes/class-admin-events.php:206
+#, php-format
+msgid "Retry %1$s for event %2$s"
+msgstr ""
+
+#. translators: %s: translated retryable bridge stage label.
+#: includes/class-admin-events.php:208
+#, php-format
+msgid "Retry %s"
+msgstr ""
+
+#: includes/class-admin-events.php:215
+msgid "certificate"
+msgstr ""
+
+#: includes/class-admin-events.php:216
+msgid "student email"
+msgstr ""
+
+#: includes/class-admin-events.php:217
+msgid "administrator email"
+msgstr ""
+
+#: includes/class-admin-events.php:218
+msgid "Infinity synchronization"
+msgstr ""
+
+#. translators: 1: certificate status, 2: student email status, 3: administrator email status, 4: Infinity synchronization status.
+#: includes/class-admin-events.php:227
+#, php-format
+msgid "Certificate: %1$s; Student email: %2$s; Administrator email: %3$s; Infinity synchronization: %4$s"
+msgstr ""
+
+#: includes/class-admin-events.php:238
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-admin-events.php:239
+msgid "Awaiting grading"
+msgstr ""
+
+#: includes/class-admin-events.php:240
+msgid "Not qualified"
+msgstr ""
+
+#: includes/class-admin-events.php:241
+msgid "Queued"
+msgstr ""
+
+#: includes/class-admin-events.php:242
+msgid "Processing"
+msgstr ""
+
+#: includes/class-admin-events.php:243
+msgid "Partially completed"
+msgstr ""
+
+#: includes/class-admin-events.php:244
+msgid "Completed"
+msgstr ""
+
+#: includes/class-admin-events.php:245
+msgid "Review required"
+msgstr ""
+
+#: includes/class-admin-events.php:246
+msgid "Terminal failure"
+msgstr ""
+
+#: includes/class-admin-events.php:247
+msgid "Not applicable"
+msgstr ""
+
+#: includes/class-admin-events.php:248
+msgid "Pending"
+msgstr ""
+
+#: includes/class-admin-events.php:249
+msgid "Succeeded"
+msgstr ""
+
+#: includes/class-admin-events.php:250
+msgid "Retryable failure"
+msgstr ""
+
+#: includes/class-admin-events.php:258
+msgid "Bridge health"
+msgstr ""
+
+#: includes/class-admin-events.php:260
+msgid "Aggregate diagnostics are disabled. The operational event ledger and retention remain active."
+msgstr ""
+
+#: includes/class-admin-events.php:260
+msgid "Review diagnostics settings"
+msgstr ""
+
+#: includes/class-admin-events.php:266
+msgid "This summary is aggregate-only and excludes event identifiers, personal data, payloads, routes, error messages, and credentials."
+msgstr ""
+
+#: includes/class-admin-events.php:267
+msgid "ClassMarker Bridge aggregate health"
+msgstr ""
+
+#: includes/class-admin-events.php:269
+msgid "Overall severity"
+msgstr ""
+
+#: includes/class-admin-events.php:270
+msgid "Total retained events"
+msgstr ""
+
+#: includes/class-admin-events.php:271
+msgid "Events with a retryable stage"
+msgstr ""
+
+#: includes/class-admin-events.php:272
+msgid "Last event (UTC)"
+msgstr ""
+
+#: includes/class-admin-events.php:273
+msgid "Next retry (UTC)"
+msgstr ""
+
+#: includes/class-admin-events.php:274
+msgid "ACG dependency"
+msgstr ""
+
+#: includes/class-admin-events.php:274
+#: includes/class-admin-events.php:275
+msgid "Available"
+msgstr ""
+
+#: includes/class-admin-events.php:274
+#: includes/class-admin-events.php:275
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-admin-events.php:275
+msgid "Action Scheduler"
+msgstr ""
+
+#: includes/class-admin-events.php:276
+msgid "Retention schedule"
+msgstr ""
+
+#: includes/class-admin-events.php:276
+msgid "Scheduled"
+msgstr ""
+
+#: includes/class-admin-events.php:276
+msgid "Not scheduled"
+msgstr ""
+
+#: includes/class-admin-events.php:279
+msgid "Download safe health report"
+msgstr ""
+
+#: includes/class-event-error-recorder.php:45
+msgid "The retry limit was reached."
+msgstr ""
+
+#: includes/class-event-processor.php:80
+msgid "The stored event snapshot is invalid."
+msgstr ""
+
+#: includes/class-event-processor.php:92
+msgid "No enabled ClassMarker route matches this event."
+msgstr ""
+
+#: includes/class-event-processor.php:150
+msgid "Infinity synchronization could not be queued."
+msgstr ""
+
+#: includes/class-event-processor.php:165
+msgid "No administrator recipient is configured for the selected route."
+msgstr ""
+
+#: includes/class-event-processor.php:169
+msgid "The document-number cutover seed has not been confirmed."
+msgstr ""
+
+#: includes/class-event-processor.php:174
+msgid "A document number could not be reserved."
+msgstr ""
+
+#: includes/class-event-processor.php:230
+msgid "The event route snapshot is invalid."
+msgstr ""
+
+#: includes/class-event-repository.php:45
+msgid "Bridge event retention cleanup could not complete."
+msgstr ""
+
+#: includes/class-event-repository.php:150
+msgid "Webhook event could not be stored."
+msgstr ""
+
+#: includes/class-event-repository.php:174
+msgid "Webhook event revision could not be stored."
+msgstr ""
+
+#: includes/class-fixture-runner.php:39
+msgid "Fixture payload could not be encoded."
+msgstr ""
+
+#: includes/class-fixture-runner.php:53
+msgid "Fixture request was rejected."
+msgstr ""
+
+#. translators: %d: Bridge event ID.
+#: includes/class-fixture-runner.php:60
+#, php-format
+msgid "Synthetic fixture accepted as bridge event %d."
+msgstr ""
+
+#: includes/class-fixture-runner.php:106
+msgid "Pass --confirm=run-fixture to acknowledge this synthetic staging operation."
+msgstr ""
+
+#: includes/class-fixture-runner.php:112
+msgid "Fixture runner is never available in a production environment."
+msgstr ""
+
+#: includes/class-fixture-runner.php:115
+msgid "ClassMarker signing secret is not configured."
+msgstr ""
+
+#: includes/class-fixture-runner.php:127
+msgid "Fixture payload does not satisfy the bridge normalizer."
+msgstr ""
+
+#: includes/class-fixture-runner.php:132
+msgid "No enabled bridge route matches this fixture test and link ID."
+msgstr ""
+
+#: includes/class-fixture-runner.php:140
+msgid "Fixture email must use the acmb-fixture-*@example.test pattern."
+msgstr ""
+
+#: includes/class-fixture-runner.php:149
+msgid "Fixture percentage must be a number from 0 to 100."
+msgstr ""
+
+#. translators: %s: Required fixture command option name.
+#: includes/class-fixture-runner.php:159
+#, php-format
+msgid "Fixture --%s must be a positive integer."
+msgstr ""
+
+#: includes/class-infinity-client.php:51
+msgid "More than one Infinity item matches the student email."
+msgstr ""
+
+#: includes/class-infinity-client.php:67
+msgid "Infinity attribute mappings are incomplete."
+msgstr ""
+
+#: includes/class-infinity-client.php:71
+msgid "Infinity is not configured with a server-side token."
+msgstr ""
+
+#: includes/class-infinity-client.php:77
+msgid "Infinity workspace, board, or folder mapping is missing."
+msgstr ""
+
+#: includes/class-infinity-client.php:109
+msgid "Infinity did not return an item identity."
+msgstr ""
+
+#: includes/class-infinity-client.php:133
+#: includes/class-infinity-client.php:136
+msgid "Infinity could not be reached."
+msgstr ""
+
+#: includes/class-infinity-client.php:141
+msgid "Infinity rejected the request or returned an invalid response."
+msgstr ""
+
+#: includes/class-infinity-client.php:167
+msgid "Infinity returned an unexpected item list."
+msgstr ""
+
+#: includes/class-infinity-client.php:179
+msgid "Infinity pagination did not return a cursor."
+msgstr ""
+
+#: includes/class-infinity-client.php:183
+msgid "Infinity item lookup exceeded its safe pagination limit."
+msgstr ""
+
+#: includes/class-infinity-client.php:212
+msgid "Manual update needed"
+msgstr ""
+
+#: includes/class-infinity-processor.php:29
+msgid "The stored Infinity route snapshot is invalid."
+msgstr ""
+
+#: includes/class-notification-state-recorder.php:23
+msgid "No notification outcome was returned."
+msgstr ""
+
+#: includes/class-payload-normalizer.php:24
+msgid "The ClassMarker payload type is unsupported."
+msgstr ""
+
+#: includes/class-payload-normalizer.php:43
+msgid "The ClassMarker payload is missing a required or valid result field."
+msgstr ""
+
+#: includes/class-payload-normalizer.php:56
+msgid "The ClassMarker result does not contain a usable certificate name."
+msgstr ""
+
+#: includes/class-plugin.php:86
+msgid "Alynt ClassMarker Bridge requires Alynt Certificate Generator 0.3.0 or later and Action Scheduler."
+msgstr ""
+
+#: includes/class-rest-api.php:31
+msgid "Webhook payload exceeds the permitted size."
+msgstr ""
+
+#: includes/class-rest-api.php:34
+msgid "Webhook payload must be JSON."
+msgstr ""
+
+#: includes/class-rest-api.php:37
+msgid "Invalid webhook signature."
+msgstr ""
+
+#: includes/class-rest-api.php:41
+msgid "Invalid webhook payload."
+msgstr ""
+
+#: includes/class-rest-api.php:47
+msgid "The ClassMarker payload status is unsupported."
+msgstr ""
+
+#: includes/class-rest-api.php:59
+msgid "Webhook event could not be accepted."
+msgstr ""
+
+#: includes/class-rest-api.php:63
+msgid "Webhook processing could not be queued."
+msgstr ""
+
+#: includes/class-route-validator.php:35
+msgid "A route has an invalid immutable ID or required mapping."
+msgstr ""
+
+#: includes/class-route-validator.php:86
+msgid "Two enabled routes use the same immutable selector."
+msgstr ""
+
+#: includes/class-route-validator.php:99
+msgid "A route needs a non-empty variable map."
+msgstr ""
+
+#: includes/class-route-validator.php:106
+msgid "A route variable map contains an invalid key or value."
+msgstr ""
+
+#: includes/class-route-validator.php:112
+msgid "A route variable-map constant cannot be empty."
+msgstr ""
+
+#: includes/class-route-validator.php:118
+msgid "A route variable map references an unsupported source."
+msgstr ""
+
+#: includes/class-route-validator.php:132
+msgid "Enable Alynt Certificate Generator before enabling this route."
+msgstr ""
+
+#: includes/class-route-validator.php:136
+msgid "The selected certificate template is unavailable."
+msgstr ""
+
+#: includes/class-route-validator.php:141
+msgid "A selected email template is unavailable, disabled, or not linked to this certificate template."
+msgstr ""
+
+#: includes/class-route-validator.php:154
+msgid "The route variable map does not satisfy all required certificate-template variables."
+msgstr ""
+
+#: includes/class-route-validator.php:159
+msgid "The route variable map contains a key not defined by the certificate template."
+msgstr ""
+
+#: includes/class-settings.php:27
+#: includes/class-settings.php:28
+#: includes/class-settings.php:125
+msgid "ClassMarker Bridge"
+msgstr ""
+
+#: includes/class-settings.php:58
+msgid "The administrator recipient is not a valid email address."
+msgstr ""
+
+#: includes/class-settings.php:62
+msgid "Infinity connection metadata is incomplete."
+msgstr ""
+
+#: includes/class-settings.php:95
+msgid "Each route must have a unique route ID."
+msgstr ""
+
+#: includes/class-settings.php:128
+msgid "Use server constants for credentials. This page stores only non-secret configuration and immutable route mappings."
+msgstr ""
+
+#: includes/class-settings.php:132
+msgid "Webhook endpoint"
+msgstr ""
+
+#: includes/class-settings.php:132
+msgid "Copy this URL into each approved ClassMarker test assignment. Do not add credentials to the URL."
+msgstr ""
+
+#: includes/class-settings.php:133
+msgid "ClassMarker secret"
+msgstr ""
+
+#: includes/class-settings.php:134
+msgid "Infinity token"
+msgstr ""
+
+#: includes/class-settings.php:135
+msgid "Default pass threshold"
+msgstr ""
+
+#: includes/class-settings.php:136
+msgid "Administrator recipient"
+msgstr ""
+
+#: includes/class-settings.php:136
+msgid "Required before enabled routes without a route-specific recipient can send the administrator certificate copy or exception notices."
+msgstr ""
+
+#: includes/class-settings.php:137
+msgid "Event retention days"
+msgstr ""
+
+#: includes/class-settings.php:138
+msgid "Aggregate diagnostics"
+msgstr ""
+
+#: includes/class-settings.php:138
+msgid "Enable the administrator health panel and safe JSON health export."
+msgstr ""
+
+#: includes/class-settings.php:138
+msgid "Off by default. Reports contain aggregate counts and environment readiness only—never event identifiers, names, email addresses, payloads, routes, error messages, or credentials. The operational event ledger and retention continue either way."
+msgstr ""
+
+#: includes/class-settings.php:139
+msgid "Last Pabbly document number"
+msgstr ""
+
+#: includes/class-settings.php:139
+msgid "I have verified this cutover value."
+msgstr ""
+
+#: includes/class-settings.php:139
+msgid "An enabled route cannot issue certificates until this seed is explicitly confirmed."
+msgstr ""
+
+#: includes/class-settings.php:140
+msgid "Infinity workspace ID"
+msgstr ""
+
+#: includes/class-settings.php:141
+msgid "Infinity board ID"
+msgstr ""
+
+#: includes/class-settings.php:142
+msgid "Infinity API version"
+msgstr ""
+
+#: includes/class-settings.php:143
+msgid "Infinity attribute map (JSON)"
+msgstr ""
+
+#: includes/class-settings.php:143
+msgid "Provide only validated immutable attribute IDs and the Yes-label ID. This is non-secret metadata; the Infinity token remains a server constant."
+msgstr ""
+
+#: includes/class-settings.php:144
+msgid "Route mappings (JSON)"
+msgstr ""
+
+#: includes/class-settings.php:144
+msgid "Routes use immutable ClassMarker IDs only. The import excludes secrets; invalid or ambiguous routes are rejected without replacing saved settings."
+msgstr ""
+
+#: includes/class-settings.php:148
+msgid "Download safe route export"
+msgstr ""
+
+#: includes/class-settings.php:155
+msgid "You are not allowed to export bridge mappings."
+msgstr ""
+
+#: includes/class-settings.php:205
+msgid "Infinity attribute mapping must be a JSON object."
+msgstr ""
+
+#: includes/class-settings.php:221
+msgid "Route mappings must be a JSON array."
+msgstr ""
+
+#: includes/class-settings.php:226
+msgid "Configured by a server constant."
+msgstr ""
+
+#. translators: %s: required wp-config.php constant name.
+#: includes/class-settings.php:229
+#, php-format
+msgid "Not configured. Define %s in wp-config.php."
+msgstr ""
+
+#: includes/class-settings.php:252
+msgid "An enabled route requires a complete validated Infinity attribute map."
+msgstr ""
+
+#: includes/class-settings.php:257
+msgid "An enabled route requires a global or route-specific administrator recipient."
+msgstr ""
+
+#: includes/class-variable-resolver.php:22
+msgid "The selected route cannot resolve its certificate variables."
+msgstr ""
+
+#: includes/class-variable-resolver.php:28
+msgid "A route variable source could not be resolved."
+msgstr ""

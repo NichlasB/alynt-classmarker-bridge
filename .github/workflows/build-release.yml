@@ -1,0 +1,123 @@
+name: Build Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Verify release version contract
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const tag = process.env.RELEASE_TAG || '';
+          if (!/^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(tag)) {
+            throw new Error(`Release tag must use vX.Y.Z syntax; received "${tag}".`);
+          }
+
+          const expectedVersion = tag.slice(1);
+          const source = fs.readFileSync('alynt-classmarker-bridge.php', 'utf8');
+          const headerVersion = source.match(/^\s*\*\s*Version:\s*([^\s]+)/m)?.[1];
+          const constantVersion = source.match(
+            /define\(\s*'ALYNT_CLASSMARKER_BRIDGE_VERSION'\s*,\s*'([^']+)'\s*\)/
+          )?.[1];
+
+          if (headerVersion !== expectedVersion || constantVersion !== expectedVersion) {
+            throw new Error(
+              `Version mismatch: tag=${expectedVersion}, header=${headerVersion}, constant=${constantVersion}.`
+            );
+          }
+
+          console.log(`Release version contract passed for ${expectedVersion}.`);
+          NODE
+
+      - name: Run no-asset build preflight
+        run: npm run build
+
+      - name: Create plugin zip
+        id: package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+
+          PLUGIN_SLUG="alynt-classmarker-bridge"
+          ZIP_FILE="${PLUGIN_SLUG}-${RELEASE_TAG}.zip"
+
+          mkdir -p "build/${PLUGIN_SLUG}"
+
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.codex' \
+            --exclude='.agents' \
+            --exclude='.opencode' \
+            --exclude='.cursor' \
+            --exclude='.idea' \
+            --exclude='.vscode' \
+            --exclude='.playwright-mcp' \
+            --exclude='build' \
+            --exclude='node_modules' \
+            --exclude='vendor' \
+            --exclude='tests' \
+            --exclude='coverage' \
+            --exclude='playwright-report' \
+            --exclude='assets/src' \
+            --exclude='scripts' \
+            --exclude='AGENTS.md' \
+            --exclude='AI_CODING_RULES.md' \
+            --exclude='CLAUDE.md' \
+            --exclude='GEMINI.md' \
+            --exclude='opencode.json' \
+            --exclude='docs/ENGINEERING_STANDARD.md' \
+            --exclude='docs/RELEASE.md' \
+            --exclude='deploy.sh' \
+            --exclude='deploy.example.sh' \
+            --exclude='implementation-plan.tmp.md' \
+            --exclude='session-context.tmp.md' \
+            --exclude='session-handoff.tmp.md' \
+            --exclude='*.tmp.md' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='*.map' \
+            --exclude='.distignore' \
+            --exclude='.editorconfig' \
+            --exclude='.gitignore' \
+            --exclude='.phpcs.xml' \
+            --exclude='.phpunit.result.cache' \
+            --exclude='composer.json' \
+            --exclude='composer.lock' \
+            --exclude='composer.phar' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='phpunit.xml' \
+            --exclude='phpunit.xml.dist' \
+            ./ "build/${PLUGIN_SLUG}/"
+
+          cd build
+          zip -rq "${ZIP_FILE}" "${PLUGIN_SLUG}"
+          echo "zip_file=build/${ZIP_FILE}" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.package.outputs.zip_file }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

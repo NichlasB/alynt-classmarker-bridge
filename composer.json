@@ -1,0 +1,14 @@
+{
+  "name": "alynt/alynt-classmarker-bridge",
+  "description": "ClassMarker result bridge for Alynt Certificate Generator.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": { "php": ">=7.4" },
+  "require-dev": { "squizlabs/php_codesniffer": "^3.10", "wp-coding-standards/wpcs": "^3.0", "phpunit/phpunit": "^9.6", "brain/monkey": "^2.6" },
+  "scripts": { "test": "phpunit -c phpunit.xml.dist", "lint": "phpcs" },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}
